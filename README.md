@@ -7,6 +7,10 @@
 
 ![Rampart: guard your focus, on your schedule](docs/images/banner.jpg)
 
+<p align="center">
+  <a href="https://github.com/Hxagow/rampart/releases/latest/download/Rampart.zip"><img alt="Download for macOS" src="https://img.shields.io/badge/Download_for_macOS-2F6BFF?style=for-the-badge&logo=apple&logoColor=white" height="44"></a>
+</p>
+
 Block distracting websites on a weekly schedule. Rampart is a macOS menu bar app that combines [SelfControl](https://github.com/SelfControlApp/selfcontrol)-style blocking with a built-in scheduler.
 
 ## Features
@@ -18,7 +22,7 @@ Block distracting websites on a weekly schedule. Rampart is a macOS menu bar app
 
 ## Install
 
-1. Download `Rampart.zip` from the [latest release](https://github.com/Hxagow/rampart/releases/latest), unzip it and move `Rampart.app` to Applications.
+1. [Download Rampart](https://github.com/Hxagow/rampart/releases/latest/download/Rampart.zip), unzip it and move `Rampart.app` to Applications.
 2. The app is not notarized: the first time, Control-click it and choose **Open**.
 3. Click **Install** when asked and enter your administrator password. That's the only time it is needed.
 
