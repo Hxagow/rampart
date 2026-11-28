@@ -40,6 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated {
             PreviewRenderer.renderIfRequested()
             MarketingRenderer.renderIfRequested()
+            IconRenderer.renderIfRequested()
         }
         #endif
         Task { @MainActor in

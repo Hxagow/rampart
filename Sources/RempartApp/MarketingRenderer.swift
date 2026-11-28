@@ -164,10 +164,12 @@ private struct AppMark: View {
     var size: CGFloat = 44
 
     var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-            .fill(LinearGradient(colors: [Ink.blue, Ink.violet], startPoint: .topLeading, endPoint: .bottomTrailing))
+        RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
+            .fill(LinearGradient(colors: [AppIconArt.top, AppIconArt.bottom], startPoint: .top, endPoint: .bottom))
+            .overlay(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
+                .fill(LinearGradient(colors: [.white.opacity(0.22), .clear], startPoint: .top, endPoint: .center)))
             .frame(width: size, height: size)
-            .overlay(Image(systemName: "lock.shield.fill").font(.system(size: size * 0.5, weight: .semibold)).foregroundStyle(.white))
+            .overlay(EmblemView().frame(width: size * 0.52).offset(y: size * 0.015))
             .shadow(color: Ink.blue.opacity(0.5), radius: 16, y: 6)
     }
 }

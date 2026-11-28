@@ -21,7 +21,7 @@ mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Helpers" "$CONTENTS/Resources"
 cp "$BIN/Rampart" "$CONTENTS/MacOS/Rampart"
 cp "$BIN/rempartd" "$CONTENTS/Helpers/$LABEL"
 cp Resources/Info.plist "$CONTENTS/Info.plist"
-cp Resources/$LABEL.plist Resources/install-helper.sh Resources/uninstall-helper.sh "$CONTENTS/Resources/"
+cp Resources/$LABEL.plist Resources/install-helper.sh Resources/uninstall-helper.sh Resources/AppIcon.icns "$CONTENTS/Resources/"
 for lproj in Resources/*.lproj; do
   ditto "$lproj" "$CONTENTS/Resources/${lproj:t}"
   plutil -lint "$CONTENTS/Resources/${lproj:t}/Localizable.strings" >/dev/null
