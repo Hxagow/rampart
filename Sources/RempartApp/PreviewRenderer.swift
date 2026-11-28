@@ -50,6 +50,12 @@ enum PreviewRenderer {
     }
 
     static func render<V: View>(_ view: V, size: CGSize?, appearance: NSAppearance.Name, to url: URL, background: Bool = true) {
+        guard let rep = bitmap(view, size: size, appearance: appearance, background: background) else { return }
+        try? rep.representation(using: .png, properties: [:])?.write(to: url)
+    }
+
+    /// Draws real app views (AppKit-backed controls included) into a bitmap at screen scale.
+    static func bitmap<V: View>(_ view: V, size: CGSize?, appearance: NSAppearance.Name, background: Bool = true) -> NSBitmapImageRep? {
         let host = NSHostingView(rootView: view
             .background(background ? Color(nsColor: .windowBackgroundColor) : Color.clear)
             .environment(\.controlActiveState, .key)
@@ -60,14 +66,22 @@ enum PreviewRenderer {
         let window = KeyLookingWindow(contentRect: NSRect(origin: .zero, size: fitting), styleMask: [.borderless],
                               backing: .buffered, defer: false)
         window.appearance = NSAppearance(named: appearance)
-        window.backgroundColor = appearance == .aqua ? NSColor(white: 0.96, alpha: 1) : NSColor(white: 0.16, alpha: 1)
+        window.backgroundColor = .clear
+        window.isOpaque = false
         window.contentView = host
         host.frame = NSRect(origin: .zero, size: fitting)
         host.layoutSubtreeIfNeeded()
         RunLoop.current.run(until: Date().addingTimeInterval(0.4))
-        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return nil }
         host.cacheDisplay(in: host.bounds, to: rep)
-        try? rep.representation(using: .png, properties: [:])?.write(to: url)
+        return rep
+    }
+
+    static func image<V: View>(_ view: V, appearance: NSAppearance.Name = .darkAqua) -> NSImage? {
+        guard let rep = bitmap(view, size: nil, appearance: appearance, background: false) else { return nil }
+        let image = NSImage(size: rep.size)
+        image.addRepresentation(rep)
+        return image
     }
 }
 /// Offscreen window that reports itself as key, so controls draw in their

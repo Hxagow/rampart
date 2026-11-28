@@ -5,20 +5,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black)
 
-Block distracting websites on a weekly schedule. Rampart is a macOS menu bar app that combines [SelfControl](https://github.com/SelfControlApp/selfcontrol)-style blocking with a built-in scheduler.
+![Rampart: guard your focus, on your schedule](docs/images/banner.jpg)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.png">
-  <img alt="Rampart's weekly schedule and menu bar panel" src="docs/images/hero.png">
-</picture>
+Block distracting websites on a weekly schedule. Rampart is a macOS menu bar app that combines [SelfControl](https://github.com/SelfControlApp/selfcontrol)-style blocking with a built-in scheduler.
 
 ## Features
 
-- **Weekly schedule**: drag to create time windows, copy a day to the whole week, overnight windows supported.
-- **Block now** from the menu bar, from 15 minutes to 24 hours.
-- **No way out**: a block lasts until it ends, even if you quit the app, edit the list or restart your Mac.
+![Draw your week, block in one click, no way out](docs/images/features.jpg)
+
 - **One password, once**: the blocking service is installed a single time, then schedules run on their own.
-- Blocklist or allowlist, imports SelfControl `.selfcontrol` files. English and French.
+- Overnight windows, blocklist or allowlist, imports SelfControl `.selfcontrol` files. English and French.
 
 ## Install
 
@@ -28,16 +24,9 @@ Block distracting websites on a weekly schedule. Rampart is a macOS menu bar app
 
 ## Use
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-dark.png">
-  <img align="right" width="320" alt="Menu bar panel during a block" src="docs/images/menu.png">
-</picture>
-
 Click the shield in the menu bar, pick a duration and click **Block**.
 
 For a recurring schedule, open **Schedule & Websites…**, drag across a day to create a time window, add the websites to block, then click **Apply**. Rampart blocks them during each window, even when the app is closed.
-
-<br clear="right">
 
 ## How it works
 
