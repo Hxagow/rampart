@@ -91,11 +91,82 @@ struct AppIconArt: View {
     }
 }
 
+/// Download arrow, drawn by hand.
+private struct DownloadArrow: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width, h = rect.height
+        var path = Path()
+        path.move(to: CGPoint(x: w * 0.5, y: h * 0.22))
+        path.addLine(to: CGPoint(x: w * 0.5, y: h * 0.72))
+        path.move(to: CGPoint(x: w * 0.28, y: h * 0.52))
+        path.addLine(to: CGPoint(x: w * 0.5, y: h * 0.74))
+        path.addLine(to: CGPoint(x: w * 0.72, y: h * 0.52))
+        return path
+    }
+}
+
+/// README download button (works on GitHub's light and dark themes).
+struct DownloadButtonArt: View {
+    var body: some View {
+        HStack(spacing: 16) {
+            AppIconArt()
+                .scaleEffect(64.0 / 1024.0)
+                .frame(width: 64, height: 64)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Download for macOS")
+                    .font(.system(size: 23, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .fixedSize()
+                Text("Free · Apple silicon and Intel")
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.68))
+                    .fixedSize()
+            }
+            Spacer().frame(width: 28)
+            ZStack {
+                Circle().fill(Color.white.opacity(0.12))
+                Circle().strokeBorder(Color.white.opacity(0.22), lineWidth: 1)
+                DownloadArrow()
+                    .stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                    .padding(8)
+            }
+            .frame(width: 44, height: 44)
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, 20)
+        .padding(.vertical, 10)
+        .fixedSize()
+        .background(
+            RoundedRectangle(cornerRadius: 24, style: .continuous)
+                .fill(LinearGradient(colors: [Color(red: 0.07, green: 0.13, blue: 0.29), Color(red: 0.03, green: 0.06, blue: 0.15)],
+                                     startPoint: .top, endPoint: .bottom))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .fill(RadialGradient(colors: [AppIconArt.top.opacity(0.45), .clear],
+                                             center: .init(x: 0.12, y: 0.5), startRadius: 0, endRadius: 200))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .strokeBorder(LinearGradient(colors: [.white.opacity(0.28), .white.opacity(0.06)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
+                )
+        )
+        .padding(18)
+        .shadow(color: Color(red: 0.05, green: 0.15, blue: 0.45).opacity(0.35), radius: 14, y: 8)
+    }
+}
+
 @MainActor
 enum IconRenderer {
     /// `Rampart --render-icon <file.png>` writes the 1024 px icon artwork.
     static func renderIfRequested() {
         let args = CommandLine.arguments
+        if let b = args.firstIndex(of: "--render-button"), b + 1 < args.count {
+            let renderer = ImageRenderer(content: DownloadButtonArt())
+            renderer.scale = 2
+            guard let cg = renderer.cgImage else { exit(1) }
+            try? NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: args[b + 1]))
+            exit(0)
+        }
         guard let i = args.firstIndex(of: "--render-icon"), i + 1 < args.count else { return }
         let renderer = ImageRenderer(content: AppIconArt())
         renderer.scale = 1
