@@ -1,0 +1,7 @@
+.build/
+dist/
+.dev/
+.swiftpm/
+*.xcodeproj
+.DS_Store
+.impeccable/

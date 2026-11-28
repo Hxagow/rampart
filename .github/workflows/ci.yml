@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: swift test
+      - name: Build app
+        run: UNIVERSAL=1 ./build.sh
+      - name: Package
+        run: ditto -c -k --keepParent dist/Rampart.app Rampart.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rampart
+          path: Rampart.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$GITHUB_REF_NAME" Rampart.zip --clobber ||
+            gh release create "$GITHUB_REF_NAME" Rampart.zip --title "Rampart $GITHUB_REF_NAME" --generate-notes
