@@ -150,8 +150,6 @@ struct DownloadButtonArt: View {
                         .strokeBorder(LinearGradient(colors: [.white.opacity(0.28), .white.opacity(0.06)], startPoint: .top, endPoint: .bottom), lineWidth: 1)
                 )
         )
-        .padding(18)
-        .shadow(color: Color(red: 0.05, green: 0.15, blue: 0.45).opacity(0.35), radius: 14, y: 8)
     }
 }
 
