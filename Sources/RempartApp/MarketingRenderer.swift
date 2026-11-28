@@ -68,13 +68,39 @@ enum MarketingRenderer {
 
 // MARK: - Palette
 
+/// Artwork palette. `--palette <name>` picks one (default: ocean).
+private struct Palette {
+    let night: Color, deep: Color
+    /// Three background glows, the first one also used for the logo and highlights.
+    let blue: Color, violet: Color, cyan: Color
+    /// Accent for the italic headline line and small icons.
+    let lavender: Color
+
+    static func rgb(_ hex: UInt32) -> Color {
+        Color(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
+    }
+
+    static let all: [String: Palette] = [
+        "midnight": Palette(night: rgb(0x080A1A), deep: rgb(0x0F0F2E), blue: rgb(0x4F6BFF), violet: rgb(0x9B5CFF), cyan: rgb(0x22D3EE), lavender: rgb(0xBDC4FF)),
+        "ocean": Palette(night: rgb(0x03070F), deep: rgb(0x061329), blue: rgb(0x2F6BFF), violet: rgb(0x1FA8FF), cyan: rgb(0x2DE1E8), lavender: rgb(0x9FCBFF)),
+        "emerald": Palette(night: rgb(0x020A08), deep: rgb(0x05181A), blue: rgb(0x10B981), violet: rgb(0x14B8A6), cyan: rgb(0xA3E635), lavender: rgb(0x8FE8C8)),
+        "ember": Palette(night: rgb(0x0B0705), deep: rgb(0x1C100A), blue: rgb(0xF59E0B), violet: rgb(0xF97316), cyan: rgb(0xFDE68A), lavender: rgb(0xFFD8A8)),
+    ]
+
+    static let current: Palette = {
+        let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--palette"), i + 1 < args.count, let p = all[args[i + 1]] { return p }
+        return all["ocean"]!
+    }()
+}
+
 private enum Ink {
-    static let night = Color(red: 0.03, green: 0.04, blue: 0.10)
-    static let deep = Color(red: 0.06, green: 0.06, blue: 0.18)
-    static let blue = Color(red: 0.31, green: 0.42, blue: 1.0)
-    static let violet = Color(red: 0.61, green: 0.36, blue: 1.0)
-    static let cyan = Color(red: 0.13, green: 0.83, blue: 0.93)
-    static let lavender = Color(red: 0.74, green: 0.77, blue: 1.0)
+    static var night: Color { Palette.current.night }
+    static var deep: Color { Palette.current.deep }
+    static var blue: Color { Palette.current.blue }
+    static var violet: Color { Palette.current.violet }
+    static var cyan: Color { Palette.current.cyan }
+    static var lavender: Color { Palette.current.lavender }
     static let text = Color.white
     static let muted = Color.white.opacity(0.62)
 }
